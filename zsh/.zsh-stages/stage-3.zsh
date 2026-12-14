@@ -123,9 +123,6 @@ kroko_info() {
   # echo "Listing current ruby global"
   # rbenv global
 
-
-
-
   # ================================
   # macOS
   # ================================
@@ -172,6 +169,21 @@ kroko_info() {
     echo "Unknown OS"
   fi
 
+  # ================================
+  # figlet
+  # ================================
+  kroko_print_div_simple
+  if [[ $KROKO_OS == darwin ]]; then
+    figlet kroko @ macos 2>/dev/null
+  elif [[ $KROKO_OS == linux ]]; then
+    figlet kroko @ debian 2>/dev/null
+  else
+    figlet kroko @ unknown 2>/dev/null
+  fi
+}
+
+# ================================
+kroko_info_llm() {
   # ================================
   # local models
   # ================================
@@ -230,18 +242,6 @@ kroko_info() {
     codex --version 2>/dev/null
   else
     echo "NOT FOUND"
-  fi
-
-  # ================================
-  # figlet
-  # ================================
-  kroko_print_div_simple
-  if [[ $KROKO_OS == darwin ]]; then
-    figlet kroko @ macos 2>/dev/null
-  elif [[ $KROKO_OS == linux ]]; then
-    figlet kroko @ debian 2>/dev/null
-  else
-    figlet kroko @ unknown 2>/dev/null
   fi
 }
 
